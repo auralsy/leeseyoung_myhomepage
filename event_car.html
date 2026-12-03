@@ -7,17 +7,17 @@
     <style>
         body {
             margin: 0;
-            border: 5px solid red;   /* 경계선 표시 */
-            box-sizing: border-box;  /* 테두리까지 포함해서 화면 높이에 맞춤 */
+            border: 5px solid red;  
+            box-sizing: border-box; 
             height: 100vh;
-            overflow: hidden;        /* 스크롤바가 생기지 않게 */
+            overflow: hidden;  
             padding: 0 20px;
         }
 
         #car {
-            position: absolute;  /* 절대 위치 (필수) */
-            left: 100px;         /* 초기 x좌표 */
-            top: 100px;          /* 초기 y좌표 */
+            position: absolute;  
+            left: 100px;      
+            top: 100px;     
             width: 80px; height: 40px;
             background-color: violet;
             border: 2px solid black;
@@ -31,35 +31,32 @@
         }
     </style>
     <script>
-        var x = 100, y = 100;  // 현재 좌표
-        var step = 10;         // 이동 거리
-        var borderWidth = 5;   // 벽 두께
+        var x = 100, y = 100; 
+        var step = 10;        
+        var borderWidth = 5;  
 
         window.onload = function() {
             var car = document.getElementById("car");
             var info = document.getElementById("info");
 
             window.onkeydown = function(e) {
-                // 37:왼쪽, 38:위, 39:오른쪽, 40:아래
                 switch (e.keyCode) {
                     case 37: x -= step; break;
                     case 38: y -= step; break;
                     case 39: x += step; break;
                     case 40: y += step; break;
-                    default: return;   // 방향키가 아니면 아무것도 안 함
+                    default: return;  
                 }
-                e.preventDefault();    // 방향키의 기본 동작(스크롤) 취소
+                e.preventDefault();   
 
-                // 화면 이탈 방지: 벽 안쪽에서만 움직이게 좌표 제한
                 var maxX = window.innerWidth - borderWidth - car.offsetWidth;
                 var maxY = window.innerHeight - borderWidth - car.offsetHeight;
 
-                if (x < borderWidth) x = borderWidth;   // 왼쪽 벽
-                if (x > maxX) x = maxX;                 // 오른쪽 벽
-                if (y < borderWidth) y = borderWidth;   // 위쪽 벽
-                if (y > maxY) y = maxY;                 // 아래쪽 벽
+                if (x < borderWidth) x = borderWidth;   
+                if (x > maxX) x = maxX;                
+                if (y < borderWidth) y = borderWidth;   
+                if (y > maxY) y = maxY;                 
 
-                // 변경된 좌표를 자동차(DOM)에 반영
                 car.style.left = x + "px";
                 car.style.top = y + "px";
 
