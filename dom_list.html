@@ -6,13 +6,12 @@
   <title>댓글 추가/삭제 - 인터넷활용 실습</title>
   <link rel="stylesheet" href="style.css">
   <style>
-    /* 강의자료의 body 스타일 → 본문 section에만 적용 */
     main section {
       font-family: 'Noto Sans KR', sans-serif;
       padding: 30px;
     }
     #commentList {
-      list-style-type: none; /* 기본 불릿 제거 */
+      list-style-type: none;
       padding: 0;
     }
     #commentList li {
@@ -20,10 +19,10 @@
       margin: 5px 0;
       padding: 10px;
       border-bottom: 1px solid #ccc;
-      cursor: pointer; /* 클릭 가능하다는 표시 */
+      cursor: pointer; 
     }
     #commentList li:hover {
-      background-color: #ffdddd; /* 마우스 올리면 삭제 경고색 */
+      background-color: #ffdddd; 
     }
     #commentList li:hover::after {
       content: " (클릭하여 삭제)";
@@ -65,30 +64,23 @@
 
   <script>
     function addComment() {
-      // prompt()로 댓글 내용 입력받기
       var inputStr = prompt("추가할 댓글 내용을 입력하세요:", "오늘 수업 너무 재밌어요!");
 
-      // 입력값이 비어있지 않을 때만 추가 (취소 = null, 빈 칸 = "")
       if (inputStr != null && inputStr.trim() != "") {
-        // 1. 부모 요소(ul) 찾기
         var parent = document.getElementById("commentList");
 
-        // 2. 새로운 요소(li) 생성 및 내용 채우기
         var newLi = document.createElement("li");
         newLi.innerHTML = inputStr;
 
-        // 3. 클릭 시 삭제되는 이벤트 등록
         newLi.onclick = function() {
-          var p = this.parentElement; // 부모(ul) 찾기
-          p.removeChild(this);        // 부모에서 나(this)를 삭제
+          var p = this.parentElement; 
+          p.removeChild(this);        
         };
 
-        // 4. 부모 요소에 갖다 붙이기
         parent.appendChild(newLi);
       }
     }
 
-    // 페이지가 로드되면 바로 한 번 실행 → prompt 창이 뜸
     addComment();
   </script>
 </section>
