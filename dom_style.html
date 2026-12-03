@@ -6,13 +6,11 @@
   <title>DOM 스타일 변환기 - 인터넷활용 실습</title>
   <link rel="stylesheet" href="style.css">
   <style>
-    /* 강의자료의 body 스타일 → 템플릿 헤더/메뉴는 그대로 두려고 본문 section에만 적용 */
     main section {
       font-family: 'Noto Sans KR', sans-serif;
       text-align: center;
       padding: 50px;
     }
-    /* 타겟 문장 기본 스타일 */
     #target {
       font-size: 20px;
       font-weight: bold;
@@ -20,7 +18,7 @@
       border: 2px solid #ccc;
       margin: 20px auto;
       width: 80%;
-      transition: all 0.3s; /* 부드러운 전환 효과 */
+      transition: all 0.3s;
     }
     button {
       padding: 10px 15px;
@@ -28,7 +26,7 @@
       margin: 5px;
       cursor: pointer;
       background-color: #eee;
-      color: #222;              /* style.css의 흰 글씨를 덮어씀 */
+      color: #222;            
       border: 1px solid #999;
       border-radius: 5px;
     }
@@ -53,39 +51,45 @@
   <h2>실습 3: DOM 스타일 변환기</h2>
 
   <!-- 변경 대상 문장 -->
-  <p id="target">이 문장의 스타일을 바꿔보세요!</p>
+  <p id="target">이 문장의 스타일을 바꿔보실래요? 해보면 재미있을텐데?</p>
 
   <br>
 
-  <!-- 제어 버튼 4개 -->
   <button onclick="changeColor()">글자색 변경</button>
   <button onclick="changeSize()">크게 보기</button>
   <button onclick="changeBackground()">배경 강조</button>
   <button onclick="toggleVisibility()">숨기기/보이기</button>
 
   <script>
-    // 1. 글자색 변경 (빨강)
     function changeColor() {
       var obj = document.getElementById("target");
-      obj.style.color = "red";
+      if (obj.style.color == "red") {
+        obj.style.color = "";
+      } else {
+        obj.style.color = "red";
+      }
     }
 
-    // 2. 글자 크기 변경 (32px)
     function changeSize() {
       var obj = document.getElementById("target");
-      obj.style.fontSize = "32px";
+      if (obj.style.fontSize == "32px") {
+        obj.style.fontSize = "";
+      } else {
+        obj.style.fontSize = "32px";
+      }
     }
 
-    // 3. 배경색 변경 (노랑)
     function changeBackground() {
       var obj = document.getElementById("target");
-      obj.style.backgroundColor = "yellow";
+      if (obj.style.backgroundColor == "yellow") {
+        obj.style.backgroundColor = "";
+      } else {
+        obj.style.backgroundColor = "yellow";
+      }
     }
 
-    // 4. 숨기기/보이기 토글
     function toggleVisibility() {
       var obj = document.getElementById("target");
-      // 현재 display가 none이면 block으로, 아니면 none으로
       if (obj.style.display == "none") {
         obj.style.display = "block";
       } else {
