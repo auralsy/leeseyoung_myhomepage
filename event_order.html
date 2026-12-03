@@ -11,6 +11,13 @@
             margin-bottom: 15px;
             border-radius: 5px;
         }
+        #method_box {
+            margin-bottom: 15px;
+        }
+        #addr_box {
+            display: none;
+            margin-bottom: 15px;
+        }
     </style>
     <script>
         function recalc() {
@@ -39,8 +46,22 @@
             }
         }
 
+        function changeMethod() {
+            var delivery = document.getElementById("delivery");
+            var addrBox = document.getElementById("addr_box");
+
+            if (delivery.checked) {
+                addrBox.style.display = "block";
+            } else {
+                addrBox.style.display = "none";
+            }
+        }
+
         function validate(e) {
             var total = parseInt(document.getElementById("total").value);
+            var delivery = document.getElementById("delivery");
+            var pickup = document.getElementById("pickup");
+            var addr = document.getElementById("addr");
 
             if (total == 0) {
                 alert("메뉴를 선택해주세요.");
@@ -48,7 +69,23 @@
                 return false;
             }
 
-            alert("주문 완료! 총액: " + total + "원");
+            if (!delivery.checked && !pickup.checked) {
+                alert("배달 또는 포장을 선택해주세요.");
+                e.preventDefault();
+                return false;
+            }
+
+            if (delivery.checked && addr.value.trim() == "") {
+                alert("배달 주소를 입력해야 주문할 수 있습니다.");
+                e.preventDefault();
+                return false;
+            }
+
+            if (delivery.checked) {
+                alert("배달 주문 완료! 총액: " + total + "원\n배달 주소: " + addr.value);
+            } else {
+                alert("포장 주문 완료! 총액: " + total + "원\n매장에서 찾아가세요.");
+            }
             e.preventDefault();
             return false;
         }
@@ -66,30 +103,38 @@
 
             <div>
                 <input type="checkbox" class="menu-check" value="15000" onchange="recalc()"> 콤비네이션 피자 (15,000원)
-                <input type="number" class="menu-qty" value="1" min="1" style="width: 40px;" onchange="recalc()" onkeyup="recalc()"> 개
+                <input type="number" class="menu-qty" value="1" min="1" style="width: 60px;" onchange="recalc()" onkeyup="recalc()" oninput="recalc()"> 개
             </div>
             <div>
                 <input type="checkbox" class="menu-check" value="12000" onchange="recalc()"> 페퍼로니 피자 (12,000원)
-                <input type="number" class="menu-qty" value="1" min="1" style="width: 40px;" onchange="recalc()" onkeyup="recalc()"> 개
+                <input type="number" class="menu-qty" value="1" min="1" style="width: 60px;" onchange="recalc()" onkeyup="recalc()" oninput="recalc()"> 개
             </div>
             <div>
                 <input type="checkbox" class="menu-check" value="2000" onchange="recalc()"> 치즈 토핑 추가 (2,000원)
-                <input type="number" class="menu-qty" value="1" min="1" style="width: 40px;" onchange="recalc()" onkeyup="recalc()"> 개
+                <input type="number" class="menu-qty" value="1" min="1" style="width: 60px;" onchange="recalc()" onkeyup="recalc()" oninput="recalc()"> 개
             </div>
             <div>
                 <input type="checkbox" class="menu-check" value="1500" onchange="recalc()"> 콜라 1.25L (1,500원)
-                <input type="number" class="menu-qty" value="1" min="1" style="width: 40px;" onchange="recalc()" onkeyup="recalc()"> 개
+                <input type="number" class="menu-qty" value="1" min="1" style="width: 60px;" onchange="recalc()" onkeyup="recalc()" oninput="recalc()"> 개
             </div>
         </div>
 
-        배달 주소: <input type="text" id="addr" size="50" onblur="checkAddress()" placeholder="주소를 입력하세요">
+        <div id="method_box">
+            주문 방법:
+            <input type="radio" name="method" id="delivery" value="delivery" onchange="changeMethod()"> 배달
+            <input type="radio" name="method" id="pickup" value="pickup" onchange="changeMethod()"> 포장
+        </div>
+
+        <div id="addr_box">
+            배달 주소: <input type="text" id="addr" size="50" onblur="checkAddress()" placeholder="주소를 입력하세요">
+        </div>
         <br><br>
 
         주문 합계: <input type="text" id="total" value="0" readonly> 원
         <br><br>
 
         <input type="submit" value="주문하기">
-        <input type="reset" value="초기화" onclick="setTimeout(recalc, 0)">
+        <input type="reset" value="초기화" onclick="setTimeout(function() { recalc(); changeMethod(); }, 0)">
     </form>
 </body>
 </html>
