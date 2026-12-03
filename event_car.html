@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>키보드 자동차 - 인터넷활용 실습</title>
+    <style>
+        body {
+            margin: 0;
+            border: 5px solid red;   /* 경계선 표시 */
+            box-sizing: border-box;  /* 테두리까지 포함해서 화면 높이에 맞춤 */
+            height: 100vh;
+            overflow: hidden;        /* 스크롤바가 생기지 않게 */
+            padding: 0 20px;
+        }
+
+        #car {
+            position: absolute;  /* 절대 위치 (필수) */
+            left: 100px;         /* 초기 x좌표 */
+            top: 100px;          /* 초기 y좌표 */
+            width: 80px; height: 40px;
+            background-color: violet;
+            border: 2px solid black;
+            color: white; font-weight: bold; text-align: center; line-height: 40px;
+        }
+
+        #info {
+            position: fixed;
+            bottom: 20px; left: 20px;
+            padding: 10px; background: #eee; border: 1px solid #aaa;
+        }
+    </style>
+    <script>
+        var x = 100, y = 100;  // 현재 좌표
+        var step = 10;         // 이동 거리
+        var borderWidth = 5;   // 벽 두께
+
+        window.onload = function() {
+            var car = document.getElementById("car");
+            var info = document.getElementById("info");
+
+            window.onkeydown = function(e) {
+                // 37:왼쪽, 38:위, 39:오른쪽, 40:아래
+                switch (e.keyCode) {
+                    case 37: x -= step; break;
+                    case 38: y -= step; break;
+                    case 39: x += step; break;
+                    case 40: y += step; break;
+                    default: return;   // 방향키가 아니면 아무것도 안 함
+                }
+                e.preventDefault();    // 방향키의 기본 동작(스크롤) 취소
+
+                // 화면 이탈 방지: 벽 안쪽에서만 움직이게 좌표 제한
+                var maxX = window.innerWidth - borderWidth - car.offsetWidth;
+                var maxY = window.innerHeight - borderWidth - car.offsetHeight;
+
+                if (x < borderWidth) x = borderWidth;   // 왼쪽 벽
+                if (x > maxX) x = maxX;                 // 오른쪽 벽
+                if (y < borderWidth) y = borderWidth;   // 위쪽 벽
+                if (y > maxY) y = maxY;                 // 아래쪽 벽
+
+                // 변경된 좌표를 자동차(DOM)에 반영
+                car.style.left = x + "px";
+                car.style.top = y + "px";
+
+                info.innerHTML = "현재 좌표 (x, y) = (" + x + ", " + y + ")";
+            };
+        };
+    </script>
+</head>
+<body>
+    <h3>키보드 자동차</h3>
+    <p>방향키(←, ↑, →, ↓)를 눌러 운전해보세요. 빨간 벽 밖으로는 나갈 수 없습니다.
+       <a href="portfolio.html">← 포트폴리오로 돌아가기</a></p>
+    <div id="car">Car</div>
+    <div id="info">현재 좌표 (x, y) = (100, 100)</div>
+</body>
+</html>
