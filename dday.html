@@ -35,6 +35,11 @@
       let month = parseInt(monthStr);
       let day = parseInt(dayStr);
 
+      if (isNaN(year) || isNaN(month) || isNaN(day) || month < 1 || month > 12 || day < 1 || day > 31) {
+        document.write("<h3>날짜를 숫자로 정확히 입력해주세요. (월: 1~12, 일: 1~31)</h3>");
+        document.write("<p><i>새로고침(F5)을 눌러 다시 입력할 수 있습니다.</i></p>");
+      } else {
+
       let targetDate = new Date(year, month - 1, day);
 
       let diffMs = targetDate.getTime() - now.getTime();
@@ -56,6 +61,7 @@
       document.write("<hr>");
       document.write("<p>오늘 날짜: " + now.toLocaleDateString() + "</p>");
       document.write("<p><i>새로고침(F5)을 눌러 다시 계산할 수 있습니다.</i></p>");
+      }
     }
   </script>
 
