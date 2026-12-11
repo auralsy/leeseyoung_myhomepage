@@ -19,6 +19,7 @@
             left: 100px;
             top: 100px;
             width: 110px; height: 78px;
+            transition: left 0.3s, top 0.3s;
         }
         #car.left { transform: scaleX(-1); }
         .car-inner {
@@ -89,6 +90,12 @@
             var info = document.getElementById("info");
 
             window.onkeydown = function(e) {
+                if (e.shiftKey) {
+                    step = 30;
+                } else {
+                    step = 10;
+                }
+                
                 switch (e.keyCode) {
                     case 37: x -= step; car.className = "left"; break;
                     case 38: y -= step; break;
@@ -98,19 +105,43 @@
                 }
                 e.preventDefault();   
 
+                moveCar();
+            };
+
+            window.onclick = function(e) {
+                if (e.target.tagName == "A") return;
+
+                var newX = e.clientX - car.offsetWidth / 2;
+                var newY = e.clientY - car.offsetHeight / 2;
+
+                if (newX < x) {
+                    car.className = "left";
+                } else {
+                    car.className = "";
+                }
+
+                x = newX;
+                y = newY;
+                moveCar();
+            };
+
+            function moveCar() {
                 var maxX = window.innerWidth - borderWidth - car.offsetWidth;
                 var maxY = window.innerHeight - borderWidth - car.offsetHeight;
 
-                if (x < borderWidth) x = borderWidth;   
-                if (x > maxX) x = maxX;                
-                if (y < borderWidth) y = borderWidth;   
-                if (y > maxY) y = maxY;                 
+                if (x < borderWidth) x = borderWidth;
+                if (x > maxX) x = maxX;
+                if (y < borderWidth) y = borderWidth;
+                if (y > maxY) y = maxY;
+
+                x = Math.round(x);
+                y = Math.round(y);
 
                 car.style.left = x + "px";
                 car.style.top = y + "px";
 
                 info.innerHTML = "현재 좌표 (x, y) = (" + x + ", " + y + ")";
-            };
+            }
         };
     </script>
 </head>
