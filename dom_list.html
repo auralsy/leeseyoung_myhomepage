@@ -59,7 +59,7 @@
 
   <button onclick="addComment()">+ 댓글 추가하기</button>
 
-  <h3>댓글 목록</h3>
+  <h3>댓글 목록 (<span id="count">0</span>개)</h3>
   <ul id="commentList"></ul>
 
   <script>
@@ -74,13 +74,19 @@
 
         newLi.onclick = function() {
           var p = this.parentElement; 
-          p.removeChild(this);        
+          p.removeChild(this);
+          updateCount();
         };
 
         parent.appendChild(newLi);
+        updateCount();
       }
     }
-
+    
+    function updateCount() {
+      var n = document.getElementById("commentList").children.length;
+      document.getElementById("count").innerHTML = n;
+    }
     addComment();
   </script>
 </section>
